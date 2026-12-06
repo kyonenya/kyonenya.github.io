@@ -2,7 +2,6 @@ import { isDevelopment } from './lib/utils';
 import {
   articleHead,
   articlePage,
-  postListHead,
   postListPage,
   taggedPostListPage,
   searchedPostListPage,
@@ -33,11 +32,6 @@ export function route(rawPosts: Post[], forceRerender = false): void {
     renderPage(searchedPostListPage(posts, keyword, tag ?? undefined));
   } else if (tag !== null) {
     renderPage(taggedPostListPage(posts, tag));
-  } else if (
-    !forceRerender &&
-    document.querySelectorAll('.bl_postList_item').length === posts.length
-  ) {
-    renderHead(postListHead); // reuse SSG postlist
   } else {
     renderPage(postListPage(posts));
   }

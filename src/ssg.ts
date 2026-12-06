@@ -3,8 +3,8 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BlogCard } from './BlogCard';
-import { articlePage, postListPage, type Page } from './pages';
-import { excludeReserved, jsonToPosts } from './post';
+import { articlePage, type Page } from './pages';
+import { jsonToPosts } from './post';
 import type { JSONPost, Post } from './post';
 
 const filename = fileURLToPath(import.meta.url);
@@ -44,21 +44,10 @@ export async function generateStaticHtml(jsonPosts: JSONPost[]): Promise<void> {
   const template = await readFile(templatePath, 'utf8');
   const posts = jsonToPosts(jsonPosts);
   await Promise.all(
-    [
-      {
-        file: 'index.html',
-        rootPath: '.',
-        page: postListPage(excludeReserved(posts)),
-      },
-      ...posts.map((post) => ({
-        file: `posts/${post.id}.html`,
-        rootPath: '..',
-        page: articlePage(post),
-      })),
-    ].map(({ file, rootPath, page }) =>
+    posts.map((post) =>
       writeFile(
-        path.resolve(rootDir, file),
-        embedTemplate(template, page, rootPath, posts),
+        path.resolve(rootDir, `posts/${post.id}.html`),
+        embedTemplate(template, articlePage(post), '..', posts),
         'utf8',
       ),
     ),
