@@ -4,7 +4,7 @@
 
 - GitHub Pages向けのVanilla TypeScript MPA + 自作SSGサイト。
 - React等は使っていない。HTML文字列を生成して `#root` に描画する設計。
-- `index.html` と `posts/*.html` はSSGの生成物。手で編集するのは共通テンプレートの `template.html`。
+- `posts/*.html` はSSGの生成物。手で編集するのは共通テンプレートの `template.html`。`index.html`・`works.html`・`about.html` は手書き。
 
 ## コードスタイル
 
