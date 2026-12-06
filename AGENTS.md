@@ -19,7 +19,7 @@
 - `ts-node/register` が `ERR_DOMAIN_CALLBACK_NOT_AVAILABLE` で落ちた（`process.setUncaughtExceptionCaptureCallback()` が有効なまま起動し、`domain` と共存できない）。サーバー側TSは `jiti` で読む。
 - `WebAssembly` が未定義で、webpack既定の `md4` ハッシュが `ReferenceError: WebAssembly is not defined` で落ちた。`webpack.config.mjs` の `output.hashFunction: 'sha256'` を外さない。古いwebpackではOpenSSL 3で `ERR_OSSL_EVP_UNSUPPORTED` にもなるので、webpack系を古い版へ戻したらCode Appで再確認する。
 - Nodeの `child_process.spawn()` が `spawn EPERM` で落ちた。Nodeから外部CLIや別プロセスを起動する構成にしない。
-- `Intl.RelativeTimeFormat('ja-JP')` が日本語のロケールデータを持たず、「2日前」が「2 days ago」になった。SSGで使う文字列の整形に `Intl` を使わない（`fromNow` は単位の対応表で組み立てている）。
+- `Intl.RelativeTimeFormat('ja-JP')` が日本語のロケールデータを持たず、「2日前」が「2 days ago」になった。SSGで使う文字列の整形に `Intl` を使わない。
 
 ## Textastic（iPad）でのプレビュー
 
