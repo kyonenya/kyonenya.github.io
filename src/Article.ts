@@ -1,7 +1,7 @@
 import { TagList } from './TagList';
 import { resolveExternalLinks } from './lib/Link';
 import { MarkupText, kerningDoubleDash } from './lib/MarkupText';
-import { formatYMDHm, fromNow } from './lib/dateUtils';
+import { formatYMD, formatYMDHm } from './lib/dateUtils';
 import type { Post } from './post';
 
 export const Article = (post: Post): string => `
@@ -18,7 +18,7 @@ export const Article = (post: Post): string => `
       </div>
       <footer class="bl_text_footer">
         <span class="bl_posts_dateago" data-date="${post.createdAt.toISOString()}">
-          ${fromNow(post.createdAt)}
+          ${formatYMD(post.createdAt)}
         </span>
         ${TagList(post.tags)}
       </footer>

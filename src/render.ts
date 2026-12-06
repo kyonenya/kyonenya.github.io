@@ -1,3 +1,4 @@
+import { fromNow } from './lib/dateUtils';
 import type { Head, Page } from './pages';
 
 export function renderRoot(html: string): void {
@@ -36,7 +37,14 @@ export function renderHead(head: Head): void {
 
 export function renderPage(page: Page): void {
   renderRoot(page.body);
+  renderFromNow();
   renderHead(page);
 
   document.querySelector('.el_logo_suffix')?.replaceChildren(page.suffix ?? '');
+}
+
+export function renderFromNow(): void {
+  document.querySelectorAll('[data-date]').forEach((el) => {
+    el.textContent = fromNow(new Date(el.getAttribute('data-date') ?? ''));
+  });
 }
